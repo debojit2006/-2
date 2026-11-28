@@ -6,14 +6,16 @@
   --line:rgba(210,180,124,.28);
   --bn:'Noto Serif Bengali',serif;
   --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Montserrat',system-ui,sans-serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --slate:#2C3E50; --gold2:#D4AF37; --paper:#FAF7F2;
+  --script:'Galada','Noto Serif Bengali',cursive;
   --ease:cubic-bezier(.22,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0; color:var(--ivory); font-family:var(--sans); font-weight:300; line-height:1.7;
-  background:radial-gradient(120% 90% at 50% 0%,var(--sage) 0%,var(--teal) 45%,var(--teal-deep) 100%) fixed;
+  background:radial-gradient(120% 90% at 50% 0%,var(--sage) 0%,var(--teal) 40%,#1b2f3a 80%,var(--slate) 100%) fixed;
   min-height:100vh; overflow-x:hidden;
 }
 body.locked{overflow:hidden}
@@ -203,3 +205,35 @@ body.entered .sub{animation:emerge 1.6s var(--ease) 1.8s both}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ===== v2: 2nd Year Batch edition ===== */
+.title,.closing-title,.env-letter .bn{font-family:var(--script);font-weight:400}
+.letter{background:var(--paper);outline:1px solid var(--gold);outline-offset:-14px;border:1px solid var(--gold)}
+.letter .kicker{font:500 .8rem var(--sans);letter-spacing:.2em;color:var(--rose);margin-bottom:1rem}
+.letter .dear{font-weight:600;margin-top:.4rem}
+.letter .bn.inline{font-family:var(--script);font-weight:400;color:var(--sage);font-size:1.3em}
+.letter .signoff strong{font-style:normal;color:var(--sage)}
+
+/* Polaroids */
+.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem 1.6rem}
+.polaroid{
+  width:min(78vw,230px);aspect-ratio:3/3.7;padding:0;border:0;background:none;cursor:pointer;
+  perspective:900px;transform:rotate(var(--rot));transition:transform .4s var(--ease);font:inherit;color:inherit;
+}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) translateY(-6px)}
+.pl-inner{position:relative;display:block;width:100%;height:100%;transition:transform .8s var(--ease);transform-style:preserve-3d}
+.polaroid.flipped .pl-inner{transform:rotateY(180deg)}
+.pl-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--paper);color:var(--teal);padding:.8rem .8rem 0;box-shadow:0 14px 34px rgba(0,0,0,.4);border-radius:3px;
+  display:flex;flex-direction:column;
+}
+.pl-front img{width:100%;flex:1;min-height:0;object-fit:cover;background:linear-gradient(135deg,var(--sage),var(--rose));filter:sepia(.3)}
+.pl-front em{font:400 1.7rem/1 var(--script);text-align:center;padding:.7rem 0 .8rem;color:var(--teal)}
+.pl-back{transform:rotateY(180deg);justify-content:center;text-align:center;padding:1.4rem;outline:1px solid var(--gold);outline-offset:-8px}
+.pl-back .note{font:italic 400 1.3rem/1.35 var(--serif)}
+.pl-back small{margin-top:1rem;color:var(--rose);font-size:.8rem}
+
+.actions{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1rem}
+.from{position:relative;margin:2rem 0 1.4rem;color:var(--ivory-soft)}
+.closing .actions{position:relative}
